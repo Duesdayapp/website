@@ -126,7 +126,7 @@ const PIC = {
   card: { src: "img/f-card.jpg", a: 2560 / 1360, fit: "contain", alt: "A flashcard made from that note: What are the three stages of memory?" },
   question: { src: "img/f-question.jpg", a: 2560 / 1360, fit: "contain", alt: "A practice question written from the same note" },
   howsure: { src: "img/q-howsure.jpg", a: 2560 / 1500, alt: "Prototype: a practice question, then How sure were you? Low, Medium or High" },
-  tnote: { src: "img/f-note.jpg", a: 2560 / 1366, w: 2560, h: 1366, px: 0, alt: "A note, with Chip's menu open: Make a test, Make a quiz, or Make flashcards" },
+  tnote: { src: "img/f-note-hand.jpg", a: 2560 / 1366, w: 2560, h: 1366, px: 0, alt: "A note, with Chip's menu open: Make a test, Make a quiz, or Make flashcards" },
   quiz: { html: true, a: 2560 / 1500, w: 2560, h: 1500, fit: "contain", alt: "A practice question from that note, then How sure were you? Low, Medium or High" },
   results: { src: "img/q-results.jpg", a: 2560 / 1500, alt: "Prototype: quick quiz results, 4 of 5, with each question marked right or wrong" },
   stats: { src: "img/q-ipad-stats.jpg", a: A, w: 2342, h: 1619, alt: "Prototype on iPad: how Exam 1 is going, with a progress graph, units and topics, strongest and weakest, and Chip's suggestion", patches: [[0.405, 0.132, 0.7, 0.163, FOG]] },
@@ -712,4 +712,32 @@ callSupabase("waitlist_count", {}).then((count) => {
 $$('a[href="#close"]').forEach((a) => a.addEventListener("click", () => {
   if (!form.hidden) later(() => email.focus({ preventScroll: true }), still ? 0 : 650);
 }));
+})();
+
+// ---------- Ask Duesday typing cards: a question types itself out when the card comes into view (Andre, Dec 17) ----------
+(() => {
+  const cards = document.querySelectorAll(".askcard");
+  if (!cards.length) return;
+  const calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  cards.forEach((card) => {
+    const lines = card.dataset.lines.split("|");
+    const out = card.querySelector(".askt");
+    if (calm || !("IntersectionObserver" in window)) { out.textContent = lines[0]; card.classList.add("ready"); return; }
+    let running = false, seen = false, line = 0;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    async function loop() {
+      running = true;
+      while (seen) {
+        const text = lines[line % lines.length];
+        card.classList.remove("ready", "sent");
+        for (let i = 1; i <= text.length; i++) { out.textContent = text.slice(0, i); await wait(text[i - 1] === " " ? 55 : 34 + Math.random() * 30); }
+        card.classList.add("ready"); await wait(900);
+        card.classList.add("sent"); await wait(220); card.classList.remove("sent"); await wait(2200);
+        for (let i = text.length; i >= 0; i -= 3) { out.textContent = text.slice(0, i); await wait(14); }
+        out.textContent = ""; line++; await wait(500);
+      }
+      running = false;
+    }
+    new IntersectionObserver((es) => es.forEach((e) => { seen = e.isIntersecting; if (seen && !running) loop(); }), { threshold: 0.5 }).observe(card);
+  });
 })();
