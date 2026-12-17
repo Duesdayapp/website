@@ -101,6 +101,8 @@ function drawPerch() {
   perchEl.classList.toggle("walking", act === 2 && !still);
   perchEl.classList.toggle("low", act < 2);
   perchEl.classList.toggle("awake", act > 0);
+  perchEl.classList.toggle("sat", act >= 3);
+  perchEl.style.fontSize = Math.max(15, Math.round(geo.s * 0.2)) + "px";
   const pose = act === 2 ? "walk" : act >= 3 ? "sit" : "stand";
   if (perchChip.getAttribute("pose") !== pose) perchChip.setAttribute("pose", pose);
 }
