@@ -121,7 +121,7 @@ const PIC = {
   homeClass: { src: "img/f-home-class.jpg", a: 2560 / 1332, px: 0.59, alt: "Duesday's Home on a Monday: Intro Psychology is next at 2:30 PM, and its note is ready" },
   homeCards: { src: "img/f-home-cards.jpg", a: 2560 / 1332, px: 0.59, alt: "Duesday's Home on a quiet afternoon: 35 flashcards are ready for a quick review, with the week's stats under it" },
   week: { src: "img/f-week.jpg", a: 2560 / 1332, px: 0.59, alt: "This week in Duesday: class times, can't-study times and study sessions in each class's colour" },
-  note: { src: "img/f-note.jpg", a: 2560 / 1366, px: 0, alt: "A typed Intro Psychology note on grid paper: Memory, how we remember" },
+  note: { src: "img/f-note-hand.jpg", a: 2560 / 1366, px: 0, alt: "A handwritten Intro Psychology note on grid paper: Memory, how we remember" },
   split: { src: "img/f-split.jpg", a: 2560 / 1440, px: 0, alt: "Two notes side by side: a class's slides on the left, the typed note on the right" },
   card: { src: "img/f-card.jpg", a: 2560 / 1360, fit: "contain", alt: "A flashcard made from that note: What are the three stages of memory?" },
   question: { src: "img/f-question.jpg", a: 2560 / 1360, fit: "contain", alt: "A practice question written from the same note" },
