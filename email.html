@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light only">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Email · Duesday</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Confirm your email or unsubscribe from Duesday's emails.">
+  <meta name="theme-color" content="#FBF6EA">
+  <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="icon-32.png?v=3" type="image/png" sizes="32x32">
+  <link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap doc">
+    <header class="top">
+      <a class="wordmark" href="./" aria-label="Duesday home">
+        <svg class="d" viewBox="22 22 56 56" aria-hidden="true">
+          <path class="page" d="M24 33L35 22H50C65.46 22 78 34.54 78 50S65.46 78 50 78H24Z M24 33L35 33L35 22Z M35 45H65A2 2 0 0 1 65 49H35A2 2 0 0 1 35 45Z M35 57H57A2 2 0 0 1 57 61H35A2 2 0 0 1 35 57Z"/>
+          <path class="fold" d="M24 33L35 22V33Z"/>
+        </svg><span>uesday</span>
+      </a>
+    </header>
+
+    <main>
+      <h1 id="email-title">One moment…</h1>
+      <p id="email-text">Checking your link.</p>
+      <p><a href="./">Go to duesdayapp.com</a></p>
+    </main>
+
+    <footer>
+      <span>Duesday · hello@duesdayapp.com</span>
+      <nav>
+        <a href="./">Waitlist</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </footer>
+  </div>
+<script>
+// The waitlist email's two links: ?confirm=<token> (a friend confirming) or ?unsubscribe=<token>.
+(function () {
+  var URL = "https://nrvyxyjekigwraiduhjp.supabase.co", KEY = "sb_publishable_efKgk345xrfdde1EVN__qA_qzRUK3vx";
+  var params = new URLSearchParams(location.search);
+  var confirming = params.has("confirm");
+  var token = (params.get("confirm") || params.get("unsubscribe") || "").trim().toLowerCase();
+  function say(title, text) { document.getElementById("email-title").textContent = title; document.getElementById("email-text").textContent = text; }
+  if (!/^[0-9a-f]{32}$/.test(token)) return say("This link looks broken", "Try the link in your email again, or write to hello@duesdayapp.com.");
+  fetch(URL + "/rest/v1/rpc/" + (confirming ? "waitlist_confirm" : "waitlist_unsubscribe"), {
+    method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ token: token })
+  }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (ok) {
+    if (!ok) return say("We couldn't find that", "This link doesn't match anyone on the list. Write to hello@duesdayapp.com and we'll sort it out.");
+    if (confirming) say("You're confirmed!", "Thanks. The friend who invited you just got credit for it. We'll email you when Duesday launches.");
+    else say("You're unsubscribed", "You won't get any more emails from Duesday. Changed your mind? Join the waitlist again any time.");
+  }).catch(function () { say("Couldn't reach Duesday", "Check your connection and open the link again."); });
+})();
+</script>
+</body>
+</html>
