@@ -122,17 +122,23 @@ const PIC = {
   homeCards: { src: "img/f-home-cards.jpg", a: 2560 / 1332, px: 0.59, alt: "Duesday's Home on a quiet afternoon: 35 flashcards are ready for a quick review, with the week's stats under it" },
   week: { src: "img/f-week.jpg", a: 2560 / 1332, px: 0.59, alt: "This week in Duesday: class times, can't-study times and study sessions in each class's colour" },
   note: { src: "img/f-note.jpg", a: 2560 / 1366, px: 0, alt: "A typed Intro Psychology note on grid paper: Memory, how we remember" },
+  split: { src: "img/f-split.jpg", a: 2560 / 1440, px: 0, alt: "Two notes side by side: a class's slides on the left, the typed note on the right" },
   card: { src: "img/f-card.jpg", a: 2560 / 1360, fit: "contain", alt: "A flashcard made from that note: What are the three stages of memory?" },
   question: { src: "img/f-question.jpg", a: 2560 / 1360, fit: "contain", alt: "A practice question written from the same note" },
   howsure: { src: "img/q-howsure.jpg", a: 2560 / 1500, alt: "Prototype: a practice question, then How sure were you? Low, Medium or High" },
+  tnote: { src: "img/f-note.jpg", a: 2560 / 1366, w: 2560, h: 1366, px: 0, alt: "A note, with Chip's menu open: Make a test, Make a quiz, or Make flashcards" },
+  quiz: { html: true, a: 2560 / 1500, w: 2560, h: 1500, fit: "contain", alt: "A practice question from that note, then How sure were you? Low, Medium or High" },
   results: { src: "img/q-results.jpg", a: 2560 / 1500, alt: "Prototype: quick quiz results, 4 of 5, with each question marked right or wrong" },
-  stats: { src: "img/q-ipad-stats.jpg", a: A, alt: "Prototype on iPad: how Exam 1 is going, with a progress graph, units and topics, strongest and weakest, and Chip's suggestion", patches: [[0.405, 0.132, 0.7, 0.163, FOG]] },
+  stats: { src: "img/q-ipad-stats.jpg", a: A, w: 2342, h: 1619, alt: "Prototype on iPad: how Exam 1 is going, with a progress graph, units and topics, strongest and weakest, and Chip's suggestion", patches: [[0.405, 0.132, 0.7, 0.163, FOG]] },
   quizme: { src: "img/q-quizme.jpg", a: 2560 / 1500, alt: "Prototype: 5 questions on Employment law, about 3 minutes" },
   grades: { src: "img/f-grades.jpg", a: 2560 / 1332, px: 0.59, alt: "My grades: each class's mark so far against its goal", patches: [[0.271, 0.218, 0.415, 0.252, PANEL]] },
   need: { src: "img/f-need.jpg", a: 2560 / 1332, px: 0.59, alt: "What do I need? About 75% on what's left to finish with an A-", patches: [[0.17, 0.512, 0.502, 0.562, PANEL]] },
-  weekBefore: { src: "img/f-week-before.jpg", a: 2560 / 1332, px: 0.59, alt: "This week before the change: Study Macroeconomics is on Wednesday at 1:00 PM", patches: [[0.2533, 0.868, 0.778, 0.916, PANEL, "Move Wednesday's Macro session to Thursday at 4pm"]] },
+  transcript: { src: "img/f-transcript.jpg", a: 2200 / 1800, alt: "Check what I found: the classes Duesday read from a transcript, each with its grade, credits and term" },
+  gpa: { src: "img/f-gpa.jpg", a: 2560 / 1440, alt: "GPA: 3.10 this term and 3.10 cumulative on a 4.3 scale, with each class's letter and credits", patches: [[0, 0, 0.048, 0.036, "#C7C7C9"]] },
+  weekBefore: { src: "img/f-week-before.jpg", a: 2560 / 1332, w: 2560, h: 1332, px: 0.59, alt: "This week: Study Macroeconomics is on Wednesday at 1:00 PM, and the question is typed into Ask Duesday" },
   askAfter: { src: "img/f-ask-after.jpg", a: 2560 / 1332, px: 0.59, alt: "After: Study Macroeconomics is now Thursday, 4:00 to 4:55 PM, with Undo" },
 };
+const ASK_LOOK = null; // the whole week and the Ask bar at once, so the move between days shows (Andre, Dec 17)
 // The six views. A step is one picture, where to look on it (x, y, zoom; as fractions of the picture) and its caption.
 const SHOW = [
   { key: "home", beats: [
@@ -142,27 +148,30 @@ const SHOW = [
   { key: "week", beats: [
     { p: "week", cap: "Classes and the times you can't study go on first." },
     { p: "week", f: [0.36, 0.42, 1.6], cap: "Study sessions fit around them, in each class's colour." },
-    { p: "week", f: [0.72, 0.42, 1.6], cap: "More before a test. Never on top of a class." } ] },
+    { p: "week", f: [0.72, 0.42, 1.6], cap: "More before a test, and more to reach your grade goals." } ] },
   { key: "notes", beats: [
     { p: "note", cap: "Every class keeps its own notebook." },
     { p: "note", f: [0.16, 0.3, 2.1], cap: "Type it, or write it with Apple Pencil." },
+    { p: "split", cap: "Your slides on one side, your notes on the other." },
     { p: "card", f: [0.5, 0.5, 1.6], cap: "Duesday turns the same note into flashcards." },
     { p: "question", f: [0.5, 0.47, 1.6], cap: "And into practice questions." } ] },
-  { key: "tutor", beats: [
-    { p: "howsure", f: [0.5, 0.46, 1.45], cap: "A quick quiz from your course. Say how sure you were." },
+  { key: "tutor", scene: tutorScene, extra: ["quiz"], beats: [
+    { p: "tnote", f: [0.22, 0.3, 1.6], ms: 8600, cap: "A quick quiz from your course. Say how sure you were." },
     { p: "results", f: [0.5, 0.5, 1.45], cap: "What you got right, and what you missed." },
     { p: "stats", cap: "Your progress over time, unit by unit." },
-    { p: "stats", f: [0.68, 0.64, 1.62], cap: "Strongest and weakest topics, and what to do next." },
+    { p: "stats", f: [0.68, 0.64, 1.62], ms: 4200, cap: "Strongest and weakest topics, and what to do next." },
     { p: "quizme", f: [0.5, 0.5, 1.45], cap: "Then a round on just the weak spot." } ] },
   { key: "grades", beats: [
     { p: "grades", cap: "Every class against the grade you're aiming for." },
     { p: "need", cap: "Pick a goal for a class." },
     { p: "need", f: [0.34, 0.33, 1.5], cap: "About what you need on what's left." },
-    { p: "need", f: [0.7, 0.27, 1.5], cap: "Test by test. Drag one and the rest move." } ] },
-  { key: "ask", beats: [
-    { p: "weekBefore", f: [0.522, 0.7, 1.25], cap: "Ask the way you'd text a friend." },
-    { p: "askAfter", cap: "Chip moves the session straight away." },
-    { p: "askAfter", f: [0.522, 0.66, 1.25], cap: "He says where it went, and leaves an Undo." } ] },
+    { p: "need", f: [0.7, 0.27, 1.5], cap: "Test by test. Drag one and the rest move." },
+    { p: "transcript", cap: "Add your transcript, and your past classes come in too." },
+    { p: "gpa", cap: "Your GPA this term, and across your whole degree." } ] },
+  { key: "ask", scene: askScene, beats: [
+    { p: "weekBefore", f: ASK_LOOK, ms: 3900, cap: "Ask the way you'd text a friend." },
+    { p: "weekBefore", f: ASK_LOOK, ms: 3300, cap: "Chip moves the session straight away." },
+    { p: "weekBefore", f: ASK_LOOK, ms: 4600, cap: "He says where it went, and leaves an Undo." } ] },
 ];
 function box(pic) {
   if (pic.fit === "contain") { const h = A / pic.a; return { x: 0, y: (1 - h) / 2, w: 1, h }; }
@@ -175,11 +184,191 @@ function zoom(pic, f) {
 }
 const pct = (v) => (100 * v).toFixed(3) + "%";
 
+// ---------- Scenes: tour steps that play like a short screen recording (Andre, Dec 17) ----------
+// They draw on the step's picture with small pieces of HTML, so they stay sharp at any size. Each scene
+// is told which step is showing and whether to play it; told not to (Reduce Motion, or a jump), it
+// shows where the step ends up.
+
+let sceneTimers = [];
+const at = (ms, fn) => { sceneTimers.push(setTimeout(fn, ms)); };
+function stopScene() { sceneTimers.forEach(clearTimeout); sceneTimers = []; }
+function make(tag, css, html) { const e = document.createElement(tag); if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; return e; }
+// A place on a picture, given in the picture's own pixels.
+const spot = (pic, x, y, w, h) => "position:absolute;left:" + pct(x / pic.w) + ";top:" + pct(y / pic.h) + ";width:" + pct(w / pic.w) + ";height:" + pct(h / pic.h);
+// A length in the picture's own pixels, as a length on the iPad's screen.
+const cq = (pic, n) => (n / pic.w * 100 * box(pic).w).toFixed(3) + "cqw";
+// A piece cut out of a picture, so it can move by itself.
+function piece(pic, src, x, y, w, h) {
+  return make("div", spot(pic, x, y, w, h) + ";background:url(" + src + ") " + pct(x / (pic.w - w)) + " " + pct(y / (pic.h - h)) + " / " + pct(pic.w / w) + " " + pct(pic.h / h) + " no-repeat");
+}
+// A finger's tap: a soft ring that grows and fades where it lands.
+function tapAt(parent, pic, x, y, r) {
+  const t = make("i", spot(pic, x - r, y - r, 2 * r, 2 * r) + ";border-radius:50%;background:rgba(35,70,52,.28);pointer-events:none;z-index:9");
+  t.className = "tap"; parent.append(t); setTimeout(() => t.remove(), 800);
+}
+// Puts something where it ends up with no animation (a jump between steps).
+function snap(els, fn) { els.forEach((e) => { e.style.transition = "none"; }); fn(); els.forEach((e) => { void e.offsetWidth; e.style.transition = ""; }); }
+
+// Ask Duesday: the question is typed, Chip lifts Wednesday's Macro session and carries it to Thursday at 4,
+// then the week makes room for his answer with Undo. Coordinates are f-week-before.jpg's pixels.
+function askScene(L) {
+  const pic = PIC.weekBefore, frame = L.weekBefore.frame, before = pic.src, after = PIC.askAfter.src;
+  const ASK = "Move Wednesday's Macro session to Thursday at 4pm";
+  // The grid, cut out so it can make room for the answer card (the app shrinks the week the same way).
+  const GRID = [416, 204, 1840, 912];
+  const grid = piece(pic, before, ...GRID);
+  grid.style.transformOrigin = "50% 0"; grid.style.transition = "transform .55s cubic-bezier(.4,0,.2,1)";
+  const inGrid = (x, y, w, h) => "position:absolute;left:" + pct((x - GRID[0]) / GRID[2]) + ";top:" + pct((y - GRID[1]) / GRID[3]) + ";width:" + pct(w / GRID[2]) + ";height:" + pct(h / GRID[3]);
+  const WED = [1001, 604, 242, 50], THU = [1253, 776];
+  const old = make("div", inGrid(...WED) + ";box-sizing:border-box;border:" + cq(pic, 2.6) + " dashed #A1A4A1;border-radius:" + cq(pic, 8) + ";background:#FBFBF9;opacity:0;transition:opacity .3s ease;display:flex;align-items:flex-start;padding:" + cq(pic, 8) + " " + cq(pic, 9) + ";font:600 " + cq(pic, 17.5) + "/1.1 Rubik,sans-serif;color:#A1A4A1;white-space:nowrap;overflow:hidden",
+    '<s style="text-decoration-thickness:' + cq(pic, 2) + '">Study Macroeconomi…</s>');
+  const mover = make("div", inGrid(...WED) + ";border-radius:" + cq(pic, 7) + ";background:url(" + before + ") " + pct(WED[0] / (pic.w - WED[2])) + " " + pct(WED[1] / (pic.h - WED[3])) + " / " + pct(pic.w / WED[2]) + " " + pct(pic.h / WED[3]) + " no-repeat;transition:transform .95s cubic-bezier(.45,0,.2,1),box-shadow .3s ease;z-index:2");
+  // Its new time, cut from the after picture, shows once it lands.
+  const newTime = make("div", "position:absolute;left:2%;top:46%;width:62%;height:44%;opacity:0;transition:opacity .25s ease;background:url(" + after + ") " + pct(1258 / (pic.w - 150)) + " " + pct(682 / (pic.h - 22)) + " / " + pct(pic.w / 150) + " " + pct(pic.h / 22) + " no-repeat");
+  mover.append(newTime);
+  grid.append(old, mover);
+  // The question, typed into the Ask bar over its placeholder, with a caret.
+  const bar = make("div", spot(pic, 654, 1160, 1330, 60) + ";display:flex;align-items:center;background:#FBFBF9;font:400 " + cq(pic, 29) + "/1 Rubik,sans-serif;color:#303332;white-space:nowrap;overflow:hidden");
+  const typedText = make("span"), caret = make("i", "display:inline-block;width:" + cq(pic, 2.4) + ";height:1.15em;background:#303332;margin-left:" + cq(pic, 2));
+  caret.className = "caret";
+  bar.append(typedText, caret);
+  // His answer card rises from the bar, cut from the after picture; then the after picture takes over.
+  const card = piece(pic, after, 560, 950, 1550, 200);
+  card.style.cssText += ";opacity:0;transform:translateY(" + cq(pic, 60) + ");transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)";
+  const afterPic = make("img", "position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s ease");
+  afterPic.src = after; afterPic.alt = "";
+  frame.append(grid, bar, card, afterPic);
+  const all = [grid, old, mover, newTime, card, afterPic];
+  const MOVED = "translate(" + (100 * (THU[0] - WED[0]) / WED[2]).toFixed(2) + "%," + (100 * (THU[1] - WED[1]) / WED[3]).toFixed(2) + "%)";
+  const RING = "0 0 0 " + cq(pic, 2.5) + " #FDFFFF,0 0 0 " + cq(pic, 5.5) + " #1B1E1D";
+  function typed(n) { typedText.textContent = ASK.slice(0, n); caret.style.display = n > 0 && n < ASK.length ? "inline-block" : n === 0 ? "inline-block" : "none"; }
+  function moved(on) { mover.style.transform = on ? MOVED : "none"; mover.style.boxShadow = on ? RING : "none"; old.style.opacity = on ? 1 : 0; newTime.style.opacity = on ? 1 : 0; }
+  function answered(on) { grid.style.transform = on ? "scaleY(.8013)" : "none"; card.style.opacity = on ? 1 : 0; card.style.transform = on ? "none" : "translateY(" + cq(pic, 60) + ")"; afterPic.style.opacity = on ? 1 : 0; }
+  return (step, play) => {
+    if (step === 0) {
+      snap(all, () => { moved(false); answered(false); });
+      if (!play) { typed(ASK.length); return; }
+      typed(0);
+      for (let i = 1; i <= ASK.length; i++) at(450 + i * 42, () => typed(i));
+      at(450 + ASK.length * 42 + 380, () => tapAt(frame, pic, 2054, 1190, 40));
+    } else if (step === 1) {
+      snap(all, () => { answered(false); moved(false); });
+      if (!play) { typed(ASK.length); snap(all, () => moved(true)); return; }
+      typed(ASK.length);
+      tapAt(frame, pic, 2054, 1190, 40);
+      at(250, () => { typed(0); caret.style.display = "none"; });
+      at(450, () => { mover.style.transform = "translateY(-6%) scale(1.06)"; mover.style.boxShadow = "0 " + cq(pic, 14) + " " + cq(pic, 30) + " rgba(27,30,29,.28)"; old.style.opacity = 1; });
+      at(800, () => { mover.style.transform = MOVED + " translateY(-6%) scale(1.06)"; });
+      at(1800, () => { mover.style.transform = MOVED; mover.style.boxShadow = RING; newTime.style.opacity = 1; });
+    } else {
+      typed(0); caret.style.display = "none";
+      snap(all, () => { moved(true); answered(false); });
+      if (!play) { snap(all, () => answered(true)); return; }
+      at(250, () => { grid.style.transform = "scaleY(.8013)"; card.style.opacity = 1; card.style.transform = "none"; });
+      at(900, () => { afterPic.style.opacity = 1; });
+    }
+  };
+}
+
+// Personal tutor: from a note, Chip's menu makes a quiz, a question is answered and rated, and later
+// Chip suggests what to do next on the exam's page. Coordinates are each picture's own pixels.
+function tutorScene(L, turn) {
+  const note = L.tnote, quiz = L.quiz, npic = PIC.tnote, qpic = PIC.quiz;
+  // Chip's menu under his button on the note's tool row (the app's own words, NoteFlashcards.swift).
+  const ROWS = [["Make a test", "You say what the exam looks like", "M4 6h11M4 12h11M4 18h7M18 5l1.5 1.5L22 3.5M18 17l1.5 1.5L22 15.5"],
+    ["Make a quiz", "A quick 10 questions", "M13 2L4 14h7l-1 8 9-12h-7z"],
+    ["Make flashcards", "Cards to flip, from your notes", "M3 7h13v12H3zM7 3h14v12"]];
+  const menu = make("div", spot(npic, 18, 150, 700, 3 * 112 + 24) + ";box-sizing:border-box;padding:" + cq(npic, 12) + ";border-radius:" + cq(npic, 22) + ";background:#FBFBF9;border:" + cq(npic, 1.5) + " solid #DBDED7;box-shadow:0 " + cq(npic, 18) + " " + cq(npic, 44) + " rgba(27,30,29,.16);opacity:0;transform:translateY(-" + cq(npic, 14) + ") scale(.97);transform-origin:" + cq(npic, 20) + " 0;transition:opacity .22s ease,transform .32s cubic-bezier(.2,.8,.2,1);z-index:3");
+  const rows = ROWS.map(([title, sub, icon]) => {
+    const r = make("div", "display:flex;align-items:center;gap:" + cq(npic, 20) + ";height:" + cq(npic, 112) + ";padding:0 " + cq(npic, 18) + ";border-radius:" + cq(npic, 14) + ";transition:background .18s ease",
+      '<svg viewBox="0 0 24 24" style="width:' + cq(npic, 38) + ';height:' + cq(npic, 38) + ';flex:none" fill="none" stroke="#234634" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="' + icon + '"/></svg>' +
+      '<span style="display:flex;flex-direction:column;gap:' + cq(npic, 5) + '"><b style="font:600 ' + cq(npic, 30) + '/1.1 Rubik,sans-serif;color:#303332">' + title + '</b><span style="font:400 ' + cq(npic, 24) + '/1.2 Rubik,sans-serif;color:#626764">' + sub + "</span></span>");
+    menu.append(r); return r;
+  });
+  note.frame.append(menu);
+  // Writing it: a card over the note with Chip hopping, one of the app's loading lines, and a bar filling up.
+  const making = make("div", "position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(241,242,237,.86);opacity:0;transition:opacity .3s ease;z-index:5;pointer-events:none");
+  const makingCard = make("div", "display:flex;flex-direction:column;align-items:center;gap:1.2cqw;padding:2.4cqw 3.6cqw;border-radius:2cqw;background:#FBFBF9;border:1px solid #DBDED7;box-shadow:0 1.4cqw 3.4cqw rgba(27,30,29,.14)");
+  const chipBox = make("div", "width:9cqw;height:9cqw;display:flex;align-items:center;justify-content:center");
+  const line = make("b", "font:600 1.9cqw/1.2 Rubik,sans-serif;color:#303332", "Writing questions from your own notes");
+  const track = make("i", "display:block;width:24cqw;height:.7cqw;border-radius:1cqw;background:#E6E8E3;overflow:hidden");
+  const fill = make("i", "display:block;height:100%;width:0;border-radius:inherit;background:#234634;transition:width 1.9s cubic-bezier(.3,.2,.2,1)");
+  track.append(fill); makingCard.append(chipBox, line, track); making.append(makingCard); turn.append(making);
+  let chip = null;
+  // The question, drawn in HTML from q-howsure.jpg's layout so it can be answered.
+  const qp = (n) => cq(qpic, n);
+  const OPTS = [["A", "job enlargement"], ["B", "job enrichment"], ["C", "job rotation"], ["D", "job simplification"]];
+  const qf = quiz.frame; qf.style.background = "#F1F2ED"; qf.style.fontFamily = "Rubik,sans-serif"; qf.style.color = "#303332";
+  qf.append(make("div", spot(qpic, 660, 168, 1300, 40) + ";display:flex;align-items:center;gap:" + qp(10) + ";font-weight:600;font-size:" + qp(25) + ";color:#626764",
+    '<i style="width:' + qp(19) + ';height:' + qp(19) + ';border-radius:50%;background:#927E86;flex:none"></i>HRM Exam 1 • Job design • multiple choice'));
+  qf.append(make("div", spot(qpic, 660, 222, 1300, 140) + ";font-weight:600;font-size:" + qp(50) + ";line-height:1.3;letter-spacing:-.01em", "Giving someone more tasks at the<br>same level of responsibility is called…"));
+  const opts = OPTS.map(([k, t], i) => {
+    const o = make("div", spot(qpic, 662, 394 + i * 120, 1236, 102) + ";box-sizing:border-box;display:flex;align-items:center;gap:" + qp(24) + ";padding:0 " + qp(32) + ";border-radius:" + qp(22) + ";background:#FBFBF9;border:" + qp(1.5) + " solid #E3E5E0;transition:border-color .2s ease,box-shadow .2s ease",
+      '<b style="width:' + qp(52) + ';height:' + qp(52) + ';border-radius:50%;display:flex;align-items:center;justify-content:center;background:#E5E8E1;font-size:' + qp(22) + ';font-weight:600;transition:background .2s ease,color .2s ease">' + k + '</b><span style="font-size:' + qp(33) + '">' + t + "</span>");
+    qf.append(o); return o;
+  });
+  qf.append(make("div", spot(qpic, 660, 884, 1300, 36) + ";font-size:" + qp(24) + ";color:#626764", "From your slides: HR planning and job analysis, slide 19."));
+  const sure = make("div", spot(qpic, 662, 956, 1236, 256) + ";box-sizing:border-box;padding:" + qp(30) + " " + qp(33) + ";border-radius:" + qp(26) + ";background:#FBFBF9;border:" + qp(1.5) + " solid #D7DAD3;opacity:0;transform:translateY(" + qp(30) + ");transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1)",
+    '<b style="display:block;font-size:' + qp(28) + ';font-weight:600">How sure were you?</b>');
+  const levels = make("div", "display:flex;gap:" + qp(17) + ";margin:" + qp(22) + " 0 " + qp(20));
+  const lv = ["Low", "Medium", "High"].map((t) => { const b = make("span", "flex:1;height:" + qp(86) + ";display:flex;align-items:center;justify-content:center;border-radius:" + qp(18) + ";border:" + qp(1.5) + " solid #CFD2CB;background:#FBFBF9;font-size:" + qp(30) + ";font-weight:600;transition:background .2s ease,color .2s ease,border-color .2s ease", t); levels.append(b); return b; });
+  sure.append(levels, make("span", "font-size:" + qp(24) + ";color:#626764", "Tap one and I’ll move on. A right answer you weren’t sure of comes back sooner."));
+  qf.append(sure);
+  // On the exam's page: a live Chip over the drawn one in "Chip suggests", who waves, and a soft ring round his card.
+  const spic = PIC.stats, sf = L.stats.frame;
+  const glow = make("div", spot(spic, 1595, 700, 658, 628) + ";border-radius:" + cq(spic, 34) + ";box-shadow:0 0 0 " + cq(spic, 5) + " #A3B997;opacity:0;transition:opacity .4s ease;pointer-events:none");
+  const cover = make("div", spot(spic, 1632, 728, 108, 100) + ";background:#FBFBF9");
+  const live = make("div", spot(spic, 1616, 706, 104, 104) + ";display:flex;align-items:center;justify-content:center");
+  sf.append(glow, cover, live);
+  const chipSize = (frac) => Math.max(24, Math.round(screen.clientWidth * frac));
+  let statsChip = null;
+
+  function pick(i) { opts.forEach((o, j) => { const on = j === i; o.style.borderColor = on ? "#303332" : "#E3E5E0"; o.style.boxShadow = on ? "0 0 0 " + qp(1.5) + " #303332" : "none"; const c = o.firstChild; c.style.background = on ? "#303332" : "#E5E8E1"; c.style.color = on ? "#FBFBF9" : "#303332"; }); }
+  function rate(i) { lv.forEach((b, j) => { const on = j === i; b.style.background = on ? "#234634" : "#FBFBF9"; b.style.color = on ? "#FBFBF9" : "#303332"; b.style.borderColor = on ? "#234634" : "#CFD2CB"; }); }
+  function sureIn(on) { sure.style.opacity = on ? 1 : 0; sure.style.transform = on ? "none" : "translateY(" + qp(30) + ")"; }
+  function menuIn(on) { menu.style.opacity = on ? 1 : 0; menu.style.transform = on ? "none" : "translateY(-" + cq(npic, 14) + ") scale(.97)"; }
+  function showQuiz(on) {
+    note.stage.style.opacity = on ? 0 : 1; note.stage.setAttribute("aria-hidden", String(on));
+    quiz.stage.style.opacity = on ? 1 : 0; quiz.stage.setAttribute("aria-hidden", String(!on));
+    quiz.stage.style.transform = zoom(qpic, [0.5, 0.46, 1.45]);
+  }
+  function chipIn(on) {
+    if (on && !chip) { chip = document.createElement("d-chip"); chip.setAttribute("pose", "hopWave"); chip.setAttribute("size", chipSize(0.085)); chipBox.append(chip); }
+    if (!on && chip) { chip.remove(); chip = null; }
+  }
+  const quizEls = [menu, making, fill, sure, glow, ...opts, ...lv, ...rows];
+  return (step, play) => {
+    if (step !== 3 && statsChip) { statsChip.remove(); statsChip = null; }
+    glow.style.opacity = 0;
+    if (step === 3) {
+      if (!statsChip) { statsChip = document.createElement("d-chip"); statsChip.setAttribute("pose", play ? "hello" : "stand"); statsChip.setAttribute("size", chipSize(0.047)); live.append(statsChip); }
+      if (play) at(350, () => { glow.style.opacity = 1; }); else glow.style.opacity = 1;
+      return;
+    }
+    if (step !== 0) { snap(quizEls, () => { menuIn(false); making.style.opacity = 0; }); chipIn(false); return; }
+    snap(quizEls, () => { menuIn(false); making.style.opacity = 0; fill.style.width = "0"; pick(-1); rate(-1); sureIn(false); rows.forEach((r) => { r.style.background = "none"; }); });
+    chipIn(false);
+    if (!play) { showQuiz(true); snap(quizEls, () => { pick(0); sureIn(true); rate(2); }); return; }
+    showQuiz(false);
+    at(700, () => tapAt(note.frame, npic, 38, 103, 34));
+    at(900, () => menuIn(true));
+    at(1900, () => { rows[1].style.background = "#E6E9E2"; tapAt(note.frame, npic, 260, 150 + 12 + 112 * 1.5, 40); });
+    at(2300, () => { menuIn(false); making.style.opacity = 1; chipIn(true); });
+    at(2450, () => { fill.style.width = "100%"; });
+    at(4500, () => { making.style.opacity = 0; showQuiz(true); });
+    at(4900, () => { chipIn(false); });
+    at(5500, () => { tapAt(qf, qpic, 760, 445, 46); pick(0); });
+    at(6000, () => sureIn(true));
+    at(7000, () => { tapAt(qf, qpic, 1650, 1086, 46); rate(2); });
+  };
+}
+
 const tabButtons = $$("#tabs .tab"), viewTexts = $$("[data-view]"), beatsBox = $("#beats"), barsBox = $("#bars");
 const screen = $("#screen"), countEl = $("#count"), beatCap = $("#beatCap");
 let tab = 0, beat = 0, auto = true, layers = [];
 
-function names(view) { const out = []; view.beats.forEach((b) => { if (!out.includes(b.p)) out.push(b.p); }); return out; }
+function names(view) { const out = []; view.beats.forEach((b) => { if (!out.includes(b.p)) out.push(b.p); }); (view.extra || []).forEach((n) => out.push(n)); return out; }
+let scene = null;
 
 // A new view: its words, its steps and its pictures come in fresh (the pictures slide in).
 function drawView() {
@@ -204,9 +393,12 @@ function drawView() {
     stage.style.cssText = "position:absolute;inset:0;transform-origin:0 0";
     const frame = document.createElement("div");
     frame.style.cssText = "position:absolute;left:" + pct(b.x) + ";top:" + pct(b.y) + ";width:" + pct(b.w) + ";height:" + pct(b.h);
-    const img = document.createElement("img");
-    img.src = pic.src; img.alt = pic.alt; img.style.cssText = "width:100%;height:100%;display:block";
-    frame.append(img);
+    if (pic.html) { frame.setAttribute("role", "img"); frame.setAttribute("aria-label", pic.alt); }
+    else {
+      const img = document.createElement("img");
+      img.src = pic.src; img.alt = pic.alt; img.style.cssText = "width:100%;height:100%;display:block";
+      frame.append(img);
+    }
     (pic.patches || []).forEach((p) => {
       const patch = document.createElement("i");
       if (p[5]) { patch.className = "type"; patch.textContent = p[5]; }
@@ -216,9 +408,11 @@ function drawView() {
     });
     stage.append(frame);
     turn.append(stage);
-    return { name, pic, stage };
+    return { name, pic, stage, frame };
   });
   screen.replaceChildren(turn);
+  stopScene();
+  scene = view.scene ? view.scene(Object.fromEntries(layers.map((l) => [l.name, l])), turn) : null;
   drawBeat();
 }
 // A new step: the picture fades or zooms to where to look.
@@ -228,8 +422,10 @@ function drawBeat() {
     const on = now.p === name, mine = on ? now : view.beats.find((x) => x.p === name);
     stage.setAttribute("aria-hidden", String(!on));
     stage.style.opacity = on ? 1 : 0;
-    stage.style.transform = zoom(pic, mine.f);
+    stage.style.transform = zoom(pic, mine && mine.f);
   });
+  stopScene();
+  if (scene) scene(beat, !still);
   $$(".beat", beatsBox).forEach((b, i) => b.setAttribute("aria-pressed", String(i === beat)));
   $$(".bar", barsBox).forEach((b, i) => b.classList.toggle("on", i === beat));
   beatCap.textContent = now.cap;
@@ -240,10 +436,12 @@ function nextBeat() {
   if (beat + 1 < SHOW[tab].beats.length) { beat++; drawBeat(); }
   else { tab = (tab + 1) % SHOW.length; beat = 0; drawView(); }
 }
+// Each step stays up for its own time (the moving ones longer), then the next one plays.
+function queueBeat() { beatTimer = setTimeout(() => { nextBeat(); if (auto) queueBeat(); }, SHOW[tab].beats[beat].ms || 3400); }
 drawView();
 
 // The other views' pictures load quietly once the page has, so a new view never opens blank.
-window.addEventListener("load", () => later(() => Object.values(PIC).forEach((pic) => { new Image().src = pic.src; }), 1500));
+window.addEventListener("load", () => later(() => Object.values(PIC).forEach((pic) => { if (pic.src) new Image().src = pic.src; }), 1500));
 
 // ---------- Day to day: three moments of Home, one after the other ----------
 
@@ -351,7 +549,7 @@ let beatTimer = 0, homeTimer = 0;
 function goStill() {
   still = true;
   timers.forEach(clearTimeout); timers.clear();
-  clearInterval(beatTimer); clearInterval(homeTimer);
+  clearTimeout(beatTimer); clearInterval(homeTimer);
   auto = false;
   typed = TYPED; landed = words.length; drawLines(); drawWords();
   showHeader(true);
@@ -369,8 +567,8 @@ if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener("c
 if (still) goStill();
 else {
   playOpening();
-  beatTimer = setInterval(nextBeat, 3400);
-  homeTimer = setInterval(() => { home = (home + 1) % HOMES.length; drawHome(); }, 5200);
+  queueBeat();
+  homeTimer = setInterval(() => { home = (home + 1) % HOMES.length; drawHome(); }, 3000);
 }
 measure();
 check();
