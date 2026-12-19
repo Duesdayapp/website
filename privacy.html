@@ -28,7 +28,7 @@
 
     <main>
       <h1>Privacy</h1>
-      <p class="muted">Last updated December 18, 2026</p>
+      <p class="muted">Last updated December 19, 2026</p>
       <p class="note"><strong>Draft.</strong> The final version goes up before Duesday is in the App Store.</p>
 
       <p>Duesday is a study and note-taking app for students 14 and up in Canada and 18 and up in the USA, made by Duesday Inc. in Brandon, Manitoba, Canada. This page says what we collect, why, and how to get rid of it. Questions? Email <a href="mailto:hello@duesdayapp.com">hello@duesdayapp.com</a>.</p>
@@ -36,7 +36,7 @@
       <h2>The short version</h2>
       <ul>
         <li>We collect what Duesday needs to work. We don't sell it, and there are no ads and no tracking.</li>
-        <li>Your account and files are stored in Canada.</li>
+        <li>Our main database and your files are stored in Canada. Some services we use work in the USA (see below).</li>
         <li>Other students only ever see your @username and your streak.</li>
         <li>There's no chat or messaging between students, and Duesday never asks for your location.</li>
         <li>If you're 14 to 17, extra protections are on automatically.</li>
@@ -44,13 +44,13 @@
       </ul>
 
       <h2>Who can use Duesday</h2>
-      <p>You have to be <strong>14 or older in Canada</strong>, and <strong>18 or older in the USA</strong>. Sign-up asks for your date of birth before anything else. If you're too young where you are, nothing is sent to us and no account is made. Where you are is your App Store country (or your device's region if that can't be read), and an American school counts as the USA. In places where the law has Apple share an age range with apps, Duesday asks Apple too, and you'll see Apple's own question.</p>
+      <p>You have to be <strong>14 or older in Canada</strong>, and <strong>18 or older in the USA</strong>. Sign-up asks for your date of birth before anything else. If you're too young where you are, nothing is sent to us and no account is made. Where you are is your App Store country (or your device's region if that can't be read), and an American school counts as the USA. In places where the law has Apple share an age range with apps, Duesday asks Apple too, and you'll see Apple's own question. We keep only whether Apple says you're under 18 (yes or no).</p>
       <p>Your date of birth is used only to check your age and to switch on the protections for 14 to 17. It's never shown to anyone. It's saved once and can't be changed in the app; if it's wrong, email us.</p>
       <p>We don't knowingly keep information about anyone younger. If you think someone too young has an account, email us and we'll delete it.</p>
 
       <h2>What the app stores</h2>
       <ul>
-        <li><strong>Your account:</strong> your email (or your Apple or Google sign-in), your @username, your date of birth, your school and program or what you're studying for, and the settings you choose.</li>
+        <li><strong>Your account:</strong> your email (or your Apple or Google sign-in), your @username, your date of birth, your school and program or what you're studying for, and the settings you choose. We don't save your real name. Your @username is made on your device from your first name and last initial (from Apple), or else from the start of your email; change it any time in Leaderboards.</li>
         <li><strong>Your classes:</strong> the syllabi, slides, class notes, and practice exams you upload, and what Duesday reads from them (tests, dates, weights, topics, class times).</li>
         <li><strong>Your studying:</strong> your study plan and sessions, the time you spend writing, the marks you enter, your notes (typed, handwritten, and pictures), and your practice tests, flashcards, and answers.</li>
         <li><strong>Your schedule:</strong> class times and the times you can't study.</li>
@@ -59,6 +59,9 @@
         <li><strong>Your plan:</strong> which subscription you have and when it renews, from Apple. We never see your payment details.</li>
         <li><strong>Your device:</strong> if you turn notifications on, your device's notification address and time zone. If the app crashes, a crash report (the app version, the device model, and where in the code it crashed; never your notes or files).</li>
         <li><strong>Feature requests</strong> you send from Settings, with the app version and device model.</li>
+        <li><strong>AI use:</strong> each time the AI does something for you, which feature it was, the AI model, its size (tokens), and its cost. Never what was sent or sent back. We use it to keep costs and monthly limits fair.</li>
+        <li><strong>Emails you send us,</strong> in our email inbox.</li>
+        <li>The app itself doesn't store your IP address. The services that host Duesday keep standard technical logs.</li>
       </ul>
 
       <h2>Kept only on your device</h2>
@@ -71,20 +74,30 @@
       <h2>AI</h2>
       <p>Duesday uses Claude, an AI made by Anthropic. Your study plan itself is made on your device, not by the AI. Claude is used to:</p>
       <ul>
-        <li>read the syllabi, slides, class notes, and transcripts you upload;</li>
+        <li>read the syllabi, slides, class notes, practice exams, and transcripts you upload;</li>
         <li>turn what you type about your week, or ask Duesday, into an action in the app;</li>
         <li>write practice tests and flashcards from the notes and slides you pick, and mark written answers (Premium);</li>
+        <li>write the one friendly line on "What do I need?" when you open it;</li>
+        <li>make a practice quiz by itself 2 to 7 days before an exam or midterm (or a flashcard deck before a quiz worth 10% or more), from that class's notes and slides and the topics its syllabus says the test covers;</li>
         <li>type out pages of paper notes that your device can't read well by itself (Premium).</li>
       </ul>
-      <p>Before anything is sent for the first time, the app asks you and explains what's shared. You can say no and still use Duesday: you'd add your tests and times yourself. To change your mind later, email us and we'll turn the AI off for your account.</p>
-      <p>What's sent is the text of the files and notes involved. Handwriting goes as the text your device read from it, never as a drawing, with two exceptions: a drawn answer on a practice test is sent as a picture cropped to that answer, and a page of paper notes is sent as its photo. When you ask Duesday something, your question goes with your class names and your next two weeks of sessions, tests, and busy times, never your notes, marks, or anything about other students. A transcript is read once and isn't kept: only the list of classes comes back, and you check it before it's used.</p>
-      <p>Anthropic processes this to send back the answer, in the United States, and doesn't use it to train its models.</p>
+      <p>Before anything is sent for the first time, the app asks you and explains what's shared. You can say no and still use Duesday: you'd add your tests and times yourself. To change your mind later, turn off Settings → Friends &amp; privacy → Use AI. Nothing more is sent, and any AI feature asks for your OK again before it runs.</p>
+      <p>What's sent:</p>
+      <ul>
+        <li><strong>Files you upload</strong> (syllabi, slides, class notes, practice exams, transcripts) go as the files themselves, PDFs and photos with any pictures in them, when they're first read and when you pick them for a practice test or deck. A Word file is turned into text first.</li>
+        <li><strong>Your own notes</strong> (typed or handwritten) go only as text. Handwriting goes as the text your device read from it, never as a drawing.</li>
+        <li><strong>Two pictures:</strong> a drawn answer on a practice test, cropped to that answer, and (Premium) a page of paper notes as its photo.</li>
+        <li><strong>"What do I need?"</strong> sends your grade so far in that class as one percent, your goal, the average you need, the best grade still possible, and the names, weights, and dates of the tests you have left. Never your mark on any single test.</li>
+        <li><strong>Ask Duesday</strong> sends your question with your class names and your next two weeks of sessions, tests, class times, and busy times. Never your notes, grades, or anything about other students. Questions aren't saved, only counted.</li>
+        <li><strong>A transcript</strong> shows your past grades, and usually your name and student number. It's read once and we don't keep it: only the list of classes comes back, and you check it before it's used. Add transcript is only for students 18 and up.</li>
+      </ul>
+      <p>Anthropic processes this in the United States only to send back the answer. Under its commercial terms with us, it doesn't use it to train its models, and it keeps it only for a limited time (for example, to check for misuse) before deleting it.</p>
 
       <h2>What other students see</h2>
       <ul>
         <li><strong>Friends</strong> see your @username and your streak. Hide your streak any time with Settings → Hide me from the Friends board.</li>
         <li><strong>The National leaderboard</strong> shows totals for each school, never names.</li>
-        <li><strong>People from your school:</strong> if you're 18 or older and turn on "People from my school can find me", your @username is listed to other adults at your school who did the same.</li>
+        <li><strong>People from your school:</strong> off to start. If you're 18 or older and turn on "People from my school can find me", your @username is listed to other adults at your school who did the same.</li>
         <li>When you share a note, test, or deck, only what you send goes, through Apple's share sheet. It never passes through Duesday.</li>
       </ul>
 
@@ -95,8 +108,9 @@
         <li>You add friends only by their exact @username or an invite link, and they have to accept.</li>
         <li>Your streak doesn't count toward your school on the National leaderboard.</li>
         <li>Fewer notifications: none on weekday school hours, September to June.</li>
+        <li>Add transcript isn't available, so no transcript is ever sent to the AI.</li>
       </ul>
-      <p>When you turn 18, nothing new switches on by itself. Parents and guardians: your teen can use Duesday without sharing a real name, a photo, or a location with anyone, and nobody can message them in the app. To have your teen's account removed, email us from the address on the account (or tell us the @username).</p>
+      <p>When you turn 18, nothing new switches on by itself. Parents and guardians: your teen can use Duesday without sharing a real name, a photo, or a location with anyone, and nobody can message them in the app. To ask about removing your teen's account, email us. We'll check the request with the account holder before anything is removed.</p>
 
       <h2>Google</h2>
       <ul>
@@ -111,32 +125,33 @@
 
       <h2>Who helps us run Duesday</h2>
       <ul>
-        <li><strong>Supabase:</strong> stores accounts and files, in Canada.</li>
+        <li><strong>Supabase:</strong> stores accounts and files, in Canada. Its server code runs on a worldwide network, so a request may be handled outside Canada.</li>
         <li><strong>Anthropic:</strong> the AI (see above), in the USA.</li>
         <li><strong>Resend:</strong> sends sign-in codes and waitlist emails.</li>
-        <li><strong>Apple:</strong> payments, notifications, and Sign in with Apple.</li>
-        <li><strong>Google:</strong> only if you sign in with Google or connect Google Calendar.</li>
+        <li><strong>Apple:</strong> payments, notifications, and Sign in with Apple, and iCloud Drive, where our own nightly backup is kept.</li>
+        <li><strong>Google:</strong> only if you sign in with Google or connect Google Calendar. Google Workspace also holds our email inbox, and Google Fonts serves this website's font.</li>
         <li><strong>GitHub:</strong> hosts this website.</li>
       </ul>
-      <p>They get only what they need to do their job for us. Some are in the USA, so information they handle may be processed there.</p>
+      <p>They get only what they need to do their job for us, and they must protect it at least as well as we do. Some are in the USA or elsewhere outside Canada, so information they handle may be processed there, and courts or authorities there may be able to see it under their laws.</p>
 
       <h2>How long we keep things</h2>
       <ul>
         <li>Your information, for as long as you have an account.</li>
         <li>Anything you delete (a note, folder, or class) stays in Recently deleted for 30 days so you can bring it back, then it's gone.</li>
-        <li>When you delete your account, it and your files are deleted right away. Copies in our backups are gone within 30 days.</li>
+        <li>When you delete your account, it and your files are deleted right away. Copies in our backups are gone within 30 days (Supabase keeps its daily backups 7 days, and our own nightly backup 30 days).</li>
+        <li>AI use records (never your content) are kept after you delete your account, with the link to you removed.</li>
         <li>Crash reports and notification records, 90 days. Server error logs (which never hold your content), 30 days.</li>
-        <li>The waitlist, until you ask us to remove you.</li>
+        <li>The waitlist, until you ask us to remove you, and in any case within 6 months after launch.</li>
       </ul>
 
       <h2>Keeping it safe</h2>
-      <p>Everything travels encrypted, and our database only ever lets your own account read your rows. Secret keys live only on our servers, never in the app. If a breach ever puts you at real risk, we'll tell you and the privacy regulators, as the law requires.</p>
+      <p>Your information is encrypted on the way to us and while it's stored, and our database is set up so only your own account can read your rows. Secret keys live only on our servers, never in the app. If a breach ever puts you at real risk, we'll tell you and the privacy regulators, as the law requires.</p>
 
       <h2>Your choices and rights</h2>
       <ul>
         <li><strong>Delete your account:</strong> Settings → Delete my account. It removes your account and everything in it.</li>
-        <li><strong>See, fix, or get a copy of your information:</strong> email us and we'll help within 30 days.</li>
-        <li><strong>Turn off the AI:</strong> email us.</li>
+        <li><strong>See, fix, or get a copy of your information:</strong> export any note or folder as a PDF from the app, or email us and we'll help within 30 days.</li>
+        <li><strong>Turn off the AI:</strong> Settings → Friends &amp; privacy → Use AI.</li>
         <li><strong>Notifications:</strong> Settings → Notifications.</li>
         <li><strong>Leave the waitlist:</strong> email us, or use the link in any of our emails.</li>
       </ul>
