@@ -8,6 +8,6 @@ The Duesday website: plain HTML, CSS and JavaScript, no build step. Hosted free 
 - `chip.js`: Chip, drawn live as a `<d-chip>` element (copied from the draft's own drawing code). He rests when he's off screen.
 - `img/`: the app screenshots and the founders' photo (JPEGs, sharp at 2x on a 1440-wide screen).
 - `add.html`: friend invite links (`/add?u=<username>` opens `duesday://add/<username>`).
-- `privacy.html`, `support.html`: draft pages (finalized before the App Store submission). They use `style.css`.
+- `privacy.html`, `terms.html`, `support.html`: the policies and the support page (final since Dec 23, 2026). They use `style.css`.
 
 The Supabase key in `site.js` is the **publishable** key, which is meant to be public. Never put a secret key here.
