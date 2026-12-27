@@ -149,6 +149,8 @@ d-chip{display:block}
 .askcard.ready .asksend{background:var(--fern);transform:scale(1.08)}
 .askcard.sent .asksend{transform:scale(.9)}
 @media (max-width:860px){.askline{padding-left:20px!important;padding-right:20px!important}.askcard{padding:22px 20px 18px;gap:22px;border-radius:22px}.asktext{font-size:23px}}
+/* Room for the longest question, so the page never moves while one types itself out */
+@media (max-width:480px){.asktext{min-height:3.66em}}@media (max-width:345px){.asktext{min-height:4.88em}}
 
 /* "hi, I'm Chip" with a hand-drawn arrow, once Chip sits on the headline (Andre, Dec 17) */
 .chiphi{position:absolute;right:36%;bottom:74%;display:flex;align-items:flex-end;gap:0;line-height:1.1;letter-spacing:0;text-transform:none;font-weight:400;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .4s ease .5s,transform .4s ease .5s}
