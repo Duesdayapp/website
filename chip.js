@@ -349,7 +349,7 @@ function draw(P, hat) {
 
 
 // MARK: the page element (the website's stand-in for the canvas's Chip component)
-// <d-chip pose="wave" size="96" ink="#234634" face="#FBFBF9" halo="#F7F7F6"></d-chip>
+// <d-chip pose="wave" size="96" ink="var(--fern)" face="var(--panel)" halo="var(--page)"></d-chip>
 // The same behaviour as the draft's Component: plays its own move first and then every third time, waves and
 // fidgets in between, waves on a click, plays a new pose straight away, sits with pose "sit". Still with
 // Reduce Motion. Rests while he's off screen or the tab is hidden.
@@ -361,7 +361,7 @@ const SVG = '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" sty
   '<g data-k="peekG"><path data-k="peekDots" stroke="none"></path><path data-k="peekShut"></path></g>' +
   '<g data-k="shadesG"><path data-k="shadeLine"></path><path data-k="lenses" stroke="none"></path></g>' +
   '<path data-k="grin"></path><path data-k="smile"></path>' +
-  '<path data-k="hat" fill="#A8616B"></path><path data-k="brim" stroke-width="9.2"></path><path data-k="brim2" stroke="#F1F2EE" stroke-width="6"></path><path data-k="pom" fill="#F1F2EE" stroke-width="1.6"></path>' +
+  '<path data-k="hat" fill="var(--rose)"></path><path data-k="brim" stroke-width="9.2"></path><path data-k="brim2" stroke="var(--page)" stroke-width="6"></path><path data-k="pom" fill="var(--page)" stroke-width="1.6"></path>' +
   '<path data-k="armsFront"></path><path data-k="dots" stroke="none"></path><path data-k="thumbs"></path>' +
   '</g></svg>';
 const reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -377,7 +377,7 @@ class DChip extends HTMLElement {
       this.svg = this.firstChild;
       this.k = {};
       this.svg.querySelectorAll("[data-k]").forEach((el) => { this.k[el.dataset.k] = el; });
-      const ink = this.getAttribute("ink") || "#234634", face = this.getAttribute("face") || "#FBFBF9";
+      const ink = this.getAttribute("ink") || "var(--fern)", face = this.getAttribute("face") || "var(--panel)";
       const weight = Number(this.getAttribute("weight") || 4.4), halo = this.getAttribute("halo") || "none";
       const k = this.k;
       k.shadow.setAttribute("fill", ink);

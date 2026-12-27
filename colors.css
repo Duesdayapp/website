@@ -1,0 +1,51 @@
+/* duesdayapp.com's colours, all of them, by name. They are the app's own ("Feather", Duesday/DesignSystem/
+   LichenPalette.swift and SidebarInk in the app's repo): change them here and every page follows.
+   No page, script or drawing writes a colour of its own; the only exceptions are the theme-color tags in the
+   pages' heads and the picture files (favicon.svg, the icons, og.png), which can't read these names. */
+:root {
+  /* The page */
+  --page: #EDE7E3;            /* Feather Fog */
+  --panel: #F7F3F0;
+  --sunken: #E4DED9;
+  --line: #DAD5CF;            /* thin lines; also can't-study time */
+  --edge: #C9C2BC;            /* a quiet button's edge */
+  --text: #302E2F;            /* Graphite */
+  --quiet: #5F5B58;
+
+  /* Green: the main buttons, the logo, Chip */
+  --fern: #4B6A4C;
+  --fern-deep: #3A533B;       /* small green words */
+  --on-fern: #EDE7E3;
+
+  /* The classes' family, and small touches */
+  --sage: #8F9289;
+  --sage-deep: #767970;
+  --sage-wash: #E4E3DC;
+  --sand: #B9AE9B;
+  --ash: #B0A8A4;             /* Ash Plum */
+  --plum: #9C8A95;
+
+  /* Urgent */
+  --rose: #9A5C61;
+  --rose-ink: #8E5257;
+  --rose-wash: #EDDEDD;
+
+  /* The dark parts of the page */
+  --graphite: #302E2F;
+  --night: #1F1D1E;
+  --night-panel: #292728;
+  --night-sunken: #343132;
+  --night-line: #423F40;
+  --night-edge: #5A5552;
+  --night-text: #EDE7E3;
+  --night-soft: #D2CCC8;
+  --night-quiet: #B0A8A4;
+  --night-sage: #C4C7BD;
+  --night-rose: #D9A3A7;
+  --device: #141213;          /* the frames round the screens */
+
+  /* The same colours as numbers, for see-through washes and shadows: rgb(var(--shade) / .2) */
+  --shade: 31 29 30;
+  --page-rgb: 237 231 227;
+  --fern-rgb: 75 106 76;
+}
