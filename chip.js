@@ -349,7 +349,7 @@ function draw(P, hat) {
 
 
 // MARK: the page element (the website's stand-in for the canvas's Chip component)
-// <d-chip pose="wave" size="96" ink="var(--fern)" face="var(--panel)" halo="var(--page)"></d-chip>
+// <d-chip pose="wave" size="96" ink="var(--graphite)" face="var(--panel)" halo="var(--page)"></d-chip>
 // The same behaviour as the draft's Component: plays its own move first and then every third time, waves and
 // fidgets in between, waves on a click, plays a new pose straight away, sits with pose "sit". Still with
 // Reduce Motion. Rests while he's off screen or the tab is hidden.
@@ -377,13 +377,13 @@ class DChip extends HTMLElement {
       this.svg = this.firstChild;
       this.k = {};
       this.svg.querySelectorAll("[data-k]").forEach((el) => { this.k[el.dataset.k] = el; });
-      const ink = this.getAttribute("ink") || "var(--fern)", face = this.getAttribute("face") || "var(--panel)";
+      const ink = this.getAttribute("ink") || "var(--graphite)", face = this.getAttribute("face") || "var(--panel)";
       const weight = Number(this.getAttribute("weight") || 4.4), halo = this.getAttribute("halo") || "none";
       const k = this.k;
       k.shadow.setAttribute("fill", ink);
       k.whole.setAttribute("stroke", ink); k.whole.setAttribute("stroke-width", weight);
       k.limbsHalo.setAttribute("stroke", halo); k.limbsHalo.setAttribute("stroke-width", weight * 2.5);
-      k.page.setAttribute("fill", face);
+      k.page.setAttribute("fill", face); k.flap.setAttribute("fill", "var(--sage)");
       k.eyes.setAttribute("fill", ink); k.glints.setAttribute("fill", face); k.brows.setAttribute("stroke-width", weight * 0.75);
       k.peekDots.setAttribute("fill", ink); k.lenses.setAttribute("fill", ink); k.grin.setAttribute("fill", ink);
       k.dots.setAttribute("fill", ink); k.thumbs.setAttribute("stroke-width", weight * 1.25);

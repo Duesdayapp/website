@@ -270,7 +270,7 @@ function liveChip(layer, x, y, size, ground) {
     cover.replaceChildren(); cover.hidden = !on;
     if (!on) return;
     const chip = document.createElement("d-chip");
-    chip.setAttribute("pose", pose); chip.setAttribute("size", Math.max(12, Math.round(screen.clientWidth * size / layer.pic.w)));
+    chip.setAttribute("pose", pose); chip.setAttribute("ink", "var(--fern)"); chip.setAttribute("size", Math.max(12, Math.round(screen.clientWidth * size / layer.pic.w)));
     cover.append(chip);
   };
 }

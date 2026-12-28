@@ -7,7 +7,7 @@
   /* The page */
   --page: #F6F6F4;            /* Barely Warm */
   --panel: #FFFFFF;
-  --sunken: #DAD5CF;          /* Stone Gray: the secondary colour, for blocks that stand off the page */
+  --sunken: #E8E7E3;          /* a tint of Stone Gray: tabs, the chosen row */
   --line: #DAD5CF;            /* thin lines; also can't-study time */
   --edge: #C9C2BC;            /* a quiet button's edge */
   --text: #302E2F;            /* Graphite */
@@ -22,9 +22,13 @@
   --app-page: #EDE7E3;        /* Feather Fog */
   --app-panel: #F7F3F0;
 
-  /* Green: the logo, Chip, links and small accents */
+  /* Sage, dark enough to read: arrows and big light words, then small words */
+  --accent: #7A7C6E;
+  --accent-text: #5E6155;
+
+  /* Green: only the marks drawn over the app's own screenshots */
   --fern: #4B6A4C;
-  --fern-deep: #3A533B;       /* small green words */
+  --fern-deep: #3A533B;
   --on-fern: #F6F6F4;
 
   /* The classes' family, and small touches */
