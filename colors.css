@@ -1,21 +1,31 @@
-/* duesdayapp.com's colours, all of them, by name. They are the app's own ("Feather", Duesday/DesignSystem/
-   LichenPalette.swift and SidebarInk in the app's repo): change them here and every page follows.
+/* duesdayapp.com's colours, all of them, by name. They come from the brand palette (Graphite, Fern,
+   Sage, Ash Plum, Stone Gray, Feather Fog) on a white page, with the two typefaces at the end. Change them here
+   and every page follows.
    No page, script or drawing writes a colour of its own; the only exceptions are the theme-color tags in the
    pages' heads and the picture files (favicon.svg, the icons, og.png), which can't read these names. */
 :root {
   /* The page */
-  --page: #EDE7E3;            /* Feather Fog */
-  --panel: #F7F3F0;
-  --sunken: #E4DED9;
+  --page: #F4F4F4;            /* White */
+  --panel: #FFFFFF;
+  --sunken: #DAD5CF;          /* Stone Gray: the secondary colour, for blocks that stand off the page */
   --line: #DAD5CF;            /* thin lines; also can't-study time */
   --edge: #C9C2BC;            /* a quiet button's edge */
   --text: #302E2F;            /* Graphite */
   --quiet: #5F5B58;
 
-  /* Green: the main buttons, the logo, Chip */
+  /* Buttons: Stone Gray with Graphite words */
+  --button: #DAD5CF;
+  --button-hover: #C9C2BC;
+  --on-button: #302E2F;
+
+  /* The app's own page and panels, only for what sits on or round its screenshots */
+  --app-page: #EDE7E3;        /* Feather Fog */
+  --app-panel: #F7F3F0;
+
+  /* Green: the logo, Chip, links and small accents */
   --fern: #4B6A4C;
   --fern-deep: #3A533B;       /* small green words */
-  --on-fern: #EDE7E3;
+  --on-fern: #F4F4F4;
 
   /* The classes' family, and small touches */
   --sage: #8F9289;
@@ -37,7 +47,7 @@
   --night-sunken: #343132;
   --night-line: #423F40;
   --night-edge: #5A5552;
-  --night-text: #EDE7E3;
+  --night-text: #F4F4F4;
   --night-soft: #D2CCC8;
   --night-quiet: #B0A8A4;
   --night-sage: #C4C7BD;
@@ -46,6 +56,11 @@
 
   /* The same colours as numbers, for see-through washes and shadows: rgb(var(--shade) / .2) */
   --shade: 31 29 30;
-  --page-rgb: 237 231 227;
+  --page-rgb: 244 244 244;
   --fern-rgb: 75 106 76;
+
+  /* The typefaces. Neither is downloaded: Apple devices have Helvetica Neue, others show Helvetica or Arial.
+     Nord shows once its licensed web font is added here with @font-face; until then, Helvetica Neue Light. */
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-second: "Nord", "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }

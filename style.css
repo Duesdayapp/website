@@ -1,10 +1,7 @@
 /* The small pages: add.html, email.html, privacy.html, terms.html and support.html. The main page uses site.css.
    Every colour is a name from colors.css, the same look as the app and the main page (Dec 26, 2026). */
 
-@font-face { font-family: "Rubik Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Roboto"); size-adjust: 103.6%; }
-
 :root {
-  --font: "Rubik", "Rubik Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --spring: cubic-bezier(.34, 1.56, .64, 1);
   --out: cubic-bezier(.2, .7, .2, 1);
   color-scheme: light;
@@ -27,7 +24,7 @@ body {
 a { color: var(--fern-deep); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--sage); }
 a:hover { text-decoration-color: currentColor; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--fern); outline-offset: 3px; border-radius: 6px; }
-h1, h2 { margin: 0; letter-spacing: -.025em; line-height: 1.12; }
+h1, h2 { margin: 0; font-weight: 400; letter-spacing: -.025em; line-height: 1.12; }
 .hl { color: var(--fern); }
 .muted { color: var(--quiet); }
 
@@ -37,7 +34,7 @@ h1, h2 { margin: 0; letter-spacing: -.025em; line-height: 1.12; }
 .top { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 32px; }
 .wordmark {
   display: inline-flex; align-items: baseline;
-  font-size: 28px; line-height: 1; font-weight: 700;
+  font-size: 28px; line-height: 1; font-weight: 400;
   color: var(--fern); letter-spacing: -.02em; text-decoration: none;
 }
 .wordmark .d { width: .72em; height: .72em; margin: 0 .01em 0 0; flex: none; fill: currentColor; transition: transform .35s var(--spring); transform-origin: 50% 80%; }
@@ -54,13 +51,13 @@ a.wordmark:hover .d { transform: rotate(-8deg) scale(1.08); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  width: 100%; min-height: 52px; padding: 12px 20px; border: 1px solid var(--fern); border-radius: 12px;
-  font: 600 17px/1.2 var(--font); color: var(--on-fern); background: var(--fern);
+  width: 100%; min-height: 52px; padding: 12px 20px; border: 1px solid var(--button); border-radius: 12px;
+  font: 500 17px/1.2 var(--font); color: var(--on-button); background: var(--button);
   cursor: pointer; text-decoration: none;
   transition: transform .22s var(--spring), background .2s;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.btn:hover { background: var(--fern-deep); }
+.btn:hover { background: var(--button-hover); }
 .btn:active { transform: scale(.97); }
 .btn:focus-visible { outline: 2px solid var(--fern); outline-offset: 3px; }
 .btn.secondary { color: var(--text); background: var(--panel); border-color: var(--edge); }
@@ -72,11 +69,11 @@ a.wordmark:hover .d { transform: rotate(-8deg) scale(1.08); }
 .doc ul { padding-left: 22px; }
 .doc li { margin: 6px 0; }
 .doc li::marker { color: var(--sage-deep); }
-strong { font-weight: 600; }
+strong { font-weight: 700; }
 
 details.faq { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin: 10px 0; }
 details.faq summary {
-  cursor: pointer; list-style: none; padding: 13px 0; font: 600 17px/1.4 var(--font);
+  cursor: pointer; list-style: none; padding: 13px 0; font: 500 17px/1.4 var(--font);
   display: flex; justify-content: space-between; align-items: center; gap: 12px; -webkit-tap-highlight-color: transparent;
 }
 details.faq summary::-webkit-details-marker { display: none; }
