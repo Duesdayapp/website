@@ -5,7 +5,7 @@
    pages' heads and the picture files (favicon.svg, the icons, og.png), which can't read these names. */
 :root {
   /* The page */
-  --page: #F4F4F4;            /* White */
+  --page: #F6F6F4;            /* Barely Warm */
   --panel: #FFFFFF;
   --sunken: #DAD5CF;          /* Stone Gray: the secondary colour, for blocks that stand off the page */
   --line: #DAD5CF;            /* thin lines; also can't-study time */
@@ -25,7 +25,7 @@
   /* Green: the logo, Chip, links and small accents */
   --fern: #4B6A4C;
   --fern-deep: #3A533B;       /* small green words */
-  --on-fern: #F4F4F4;
+  --on-fern: #F6F6F4;
 
   /* The classes' family, and small touches */
   --sage: #8F9289;
@@ -47,7 +47,7 @@
   --night-sunken: #343132;
   --night-line: #423F40;
   --night-edge: #5A5552;
-  --night-text: #F4F4F4;
+  --night-text: #F6F6F4;
   --night-soft: #D2CCC8;
   --night-quiet: #B0A8A4;
   --night-sage: #C4C7BD;
@@ -56,7 +56,7 @@
 
   /* The same colours as numbers, for see-through washes and shadows: rgb(var(--shade) / .2) */
   --shade: 31 29 30;
-  --page-rgb: 244 244 244;
+  --page-rgb: 246 246 244;
   --fern-rgb: 75 106 76;
 
   /* The typefaces. Neither is downloaded: Apple devices have Helvetica Neue, others show Helvetica or Arial.
