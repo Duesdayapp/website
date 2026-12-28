@@ -82,8 +82,7 @@ function measure() {
   const r = l3.getBoundingClientRect(), fs = parseFloat(getComputedStyle(l3).fontSize) || 100;
   const boxes = words.map((w) => w.getBoundingClientRect());
   const first = boxes.filter((w) => Math.abs(w.top - boxes[0].top) < fs * 0.3), last = first[first.length - 1];
-  if (!capH) { const cx = document.createElement("canvas").getContext("2d"); cx.font = "800 200px Rubik"; capH = (cx.measureText("E").actualBoundingBoxAscent || 146) / 200; }
-  if (document.fonts && !document.fonts.check("800 40px Rubik")) capH = 0;
+  if (!capH) { const cx = document.createElement("canvas").getContext("2d"), cs = getComputedStyle(l3); cx.font = cs.fontWeight + " 200px " + cs.fontFamily; capH = (cx.measureText("E").actualBoundingBoxAscent || 146) / 200; }
   const cap = capH || 0.7, s = Math.round(Math.max(44, Math.min(fs * 0.9, 180)));
   const x1 = last.right - fs * 0.3 - 0.471 * s - r.left;
   geo = {
@@ -271,7 +270,7 @@ function liveChip(layer, x, y, size, ground) {
     cover.replaceChildren(); cover.hidden = !on;
     if (!on) return;
     const chip = document.createElement("d-chip");
-    chip.setAttribute("pose", pose); chip.setAttribute("size", Math.max(12, Math.round(screen.clientWidth * size / layer.pic.w)));
+    chip.setAttribute("pose", pose); chip.setAttribute("ink", "var(--fern)"); chip.setAttribute("size", Math.max(12, Math.round(screen.clientWidth * size / layer.pic.w)));
     cover.append(chip);
   };
 }
@@ -290,7 +289,7 @@ function notesScene(L) {
 function tutorScene(L) {
   const glow = make("div", spot(PIC.stats, 203, 298, 276, 251) + ";border-radius:" + cq(PIC.stats, 14) + ";box-shadow:0 0 0 " + cq(PIC.stats, 3) + " var(--sage);opacity:0;transition:opacity .4s ease;pointer-events:none");
   L.stats.frame.append(glow);
-  const wave = liveChip(L.stats, 222, 316.5, 30, "var(--panel)");
+  const wave = liveChip(L.stats, 222, 316.5, 30, "var(--app-panel)");
   return (step, play) => {
     glow.style.opacity = 0; wave(false);
     if (step === 0) {
@@ -319,27 +318,27 @@ function askScene(L) {
   const ASK = "Move Study Marketing to 7 PM on December 30";
   // The hours, cut out so they can make room for the answer (the app shrinks the week the same way), over a plain page.
   const HOURS = [16, 140, 1169, 676], FROM = [387, 571.2, 154, 39], TO = 684, SIX = 150.3, SHRINK = 0.8424;
-  const ground = make("div", spot(before, 0, 140, 1200, 690) + ";background:var(--page)");
+  const ground = make("div", spot(before, 0, 140, 1200, 690) + ";background:var(--app-page)");
   const hours = piece(before, ...HOURS);
   hours.style.transformOrigin = "50% " + pct((SIX - HOURS[1]) / HOURS[3]);
   const inHours = "position:absolute;left:" + pct((FROM[0] - HOURS[0]) / HOURS[2]) + ";top:" + pct((FROM[1] - HOURS[1]) / HOURS[3]) + ";width:" + pct(FROM[2] / HOURS[2]) + ";height:" + pct(FROM[3] / HOURS[3]);
-  const old = make("div", inHours + ";box-sizing:border-box;border:" + cq(before, 1.5) + " dashed var(--quiet);border-radius:" + cq(before, 5) + ";background:var(--panel);opacity:0;display:flex;align-items:flex-start;padding:" + cq(before, 4) + " " + cq(before, 7) + ";font:600 " + cq(before, 11) + "/1.2 Rubik,sans-serif;color:var(--quiet);white-space:nowrap", "<s>Study Marketing</s>");
+  const old = make("div", inHours + ";box-sizing:border-box;border:" + cq(before, 1.5) + " dashed var(--quiet);border-radius:" + cq(before, 5) + ";background:var(--app-panel);opacity:0;display:flex;align-items:flex-start;padding:" + cq(before, 4) + " " + cq(before, 7) + ";font:600 " + cq(before, 11) + "/1.2 var(--font);color:var(--quiet);white-space:nowrap", "<s>Study Marketing</s>");
   const mover = make("div", inHours + ";border-radius:" + cq(before, 5) + cutout(before, ...FROM) + ";z-index:2");
   // Its new time, cut from the after picture, shows once it lands.
   const newTime = make("div", "position:absolute;left:" + pct(5 / FROM[2]) + ";top:" + pct(15.5 / FROM[3]) + ";width:" + pct(113 / FROM[2]) + ";height:" + pct(12.5 / FROM[3]) + ";opacity:0" + cutout(after, 392, 616, 113, 12.5));
   mover.append(newTime); hours.append(old, mover);
   // The message, typed into the bar over its placeholder, with a caret.
-  const bar = make("div", spot(before, 214, 839, 776, 34) + ";display:flex;align-items:center;padding-left:" + cq(before, 5) + ";box-sizing:border-box;background:var(--panel);font:400 " + cq(before, 15.6) + "/1 Rubik,sans-serif;color:var(--text);white-space:nowrap;overflow:hidden");
+  const bar = make("div", spot(before, 214, 839, 776, 34) + ";display:flex;align-items:center;padding-left:" + cq(before, 5) + ";box-sizing:border-box;background:var(--app-panel);font:400 " + cq(before, 15.6) + "/1 var(--font);color:var(--text);white-space:nowrap;overflow:hidden");
   const typedText = make("span"), caret = make("i", "display:inline-block;width:" + cq(before, 1.5) + ";height:1.15em;background:var(--text);margin-left:" + cq(before, 1));
   caret.className = "caret"; bar.append(typedText, caret);
   // His answer rises from the bar, cut from the after picture; then the after picture takes over.
   const card = piece(after, 150, 722, 900, 109);
   frame.append(ground, hours, card, bar);
   [hours, old, mover, newTime, card].forEach((e, i) => e.classList.add("ask" + i));
-  const wave = liveChip(L.askAfter, 177, 746.5, 28.5, "var(--panel)");
+  const wave = liveChip(L.askAfter, 177, 746.5, 28.5, "var(--app-panel)");
   const all = [hours, old, mover, newTime, card];
   const DOWN = "translateY(" + pct((TO - FROM[1]) / FROM[3]) + ")", LIFT = " translateY(-6%) scale(1.05)";
-  const RING = "0 0 0 " + cq(before, 1.6) + " var(--panel),0 0 0 " + cq(before, 3.4) + " var(--fern-deep)";
+  const RING = "0 0 0 " + cq(before, 1.6) + " var(--app-panel),0 0 0 " + cq(before, 3.4) + " var(--fern-deep)";
   const FLOAT = "0 " + cq(before, 7) + " " + cq(before, 16) + " rgb(var(--shade) / .3)";
   const typed = (n) => { typedText.textContent = ASK.slice(0, n); bar.style.opacity = n < 0 ? 0 : 1; };
   const moved = (on) => { mover.style.transform = on ? DOWN : "none"; mover.style.boxShadow = on ? RING : "none"; old.style.opacity = newTime.style.opacity = on ? 1 : 0; };
@@ -745,4 +744,32 @@ $$('a[href="#close"]').forEach((a) => a.addEventListener("click", () => {
     }
     new IntersectionObserver((es) => es.forEach((e) => { seen = e.isIntersecting; if (seen && !running) loop(); }), { threshold: 0.5 }).observe(card);
   });
+})();
+
+// ---------- Switching apps: the import on an iPhone ----------
+// The video plays only while it is on screen, and its line lights up in time with it. With Reduce Motion it waits for the button.
+(() => {
+  const video = document.getElementById("importVid"), button = document.getElementById("importPause");
+  if (!video || !button) return;
+  const steps = [...document.querySelectorAll(".impsteps li")];
+  let paused = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || !("IntersectionObserver" in window);
+  let seen = !("IntersectionObserver" in window);
+  function drawButton() {
+    button.classList.toggle("paused", paused);
+    button.setAttribute("aria-label", (paused ? "Play" : "Pause") + " the import video");
+  }
+  function look() {
+    if (paused || !seen || document.hidden) { video.pause(); return; }
+    // A browser that won't start it by itself (Low Power Mode) leaves it to the button.
+    video.play().catch((e) => { if (e.name === "NotAllowedError") { paused = true; drawButton(); } });
+  }
+  video.controls = false; video.muted = true; button.hidden = false;
+  button.addEventListener("click", () => { paused = !paused; drawButton(); look(); });
+  video.addEventListener("timeupdate", () => {
+    const now = steps.filter((li) => Number(li.dataset.at) <= video.currentTime + 0.1).pop();
+    steps.forEach((li) => li.classList.toggle("on", li === now));
+  });
+  document.addEventListener("visibilitychange", look);
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { seen = es[es.length - 1].intersectionRatio >= 0.4; look(); }, { threshold: [0, 0.4, 0.8] }).observe(video);
+  drawButton();
 })();
