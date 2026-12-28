@@ -25,7 +25,7 @@
 <!-- Things that play in wait for site.js. If it never arrives (slow or blocked), everything simply shows. -->
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.duesdaySite)document.documentElement.classList.remove("js")},3000)</script>
 <link rel="stylesheet" href="colors.css?v=6">
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="stylesheet" href="site.css?v=10">
 <script src="chip.js?v=6" defer></script>
 <script src="site.js?v=7" defer></script>
 </head>
@@ -270,7 +270,7 @@
 <div id="free" style="background:var(--graphite);color:var(--night-text)">
 <div class="sec" style="max-width:1240px;margin:0 auto;padding:150px 40px 150px;container-type:inline-size;display:flex;flex-direction:column;align-items:center;text-align:center;gap:40px">
 <h2 class="blockhead" style="margin:0;font-family:var(--font);font-weight:700;font-size:7.6cqw;line-height:1.04;letter-spacing:-.025em;text-transform:uppercase;color:var(--night-text)">Try it <span style="font-weight:300;color:var(--night-quiet)">for free.</span></h2>
-<p style="margin:0;font-size:20px;line-height:1.5;color:var(--night-soft)">Your first two weeks are free. Then it's $8.99 CAD a month.</p>
+<p style="margin:0;font-size:20px;line-height:1.5;color:var(--night-soft)">Your first week is free. Then it's $8.99 CAD a month.</p>
 <a href="#close" class="btn" style="display:inline-flex;align-items:center;height:56px;padding:0 28px;border-radius:10px;background:var(--button);color:var(--on-button);font-weight:500;font-size:17px;text-decoration:none">Join the waitlist</a>
 </div>
 </div>
@@ -313,14 +313,10 @@
 <div class="impshow">
 <div class="impsay">
 <ol class="impsteps">
-<li data-at="0" class="on">Add a class.</li>
-<li data-at="1.433">Pick it from your files.</li>
-<li data-at="5.3">It reads it, so you don't have to.</li>
-<li data-at="9.067">Every test and weight, found.</li>
-<li data-at="10.833">Pick your goal. Check it over.</li>
-<li data-at="20.1">Locked in.</li>
-<li data-at="21.333">Then it tells you what's next.</li>
-<li data-at="23.433">And plans your month around it.</li>
+<li data-at="0" class="on">Add your syllabus.</li>
+<li data-at="5.3">Duesday reads it.</li>
+<li data-at="10.833">You check it over.</li>
+<li data-at="21.333">Your month gets planned.</li>
 </ol>
 <button type="button" class="btn playpause" id="importPause" aria-label="Pause the import video" hidden><svg class="ic-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.3"></rect><rect x="13.5" y="5" width="4" height="14" rx="1.3"></rect></svg><svg class="ic-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z"></path></svg></button>
 </div>
