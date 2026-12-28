@@ -745,3 +745,31 @@ $$('a[href="#close"]').forEach((a) => a.addEventListener("click", () => {
     new IntersectionObserver((es) => es.forEach((e) => { seen = e.isIntersecting; if (seen && !running) loop(); }), { threshold: 0.5 }).observe(card);
   });
 })();
+
+// ---------- Switching apps: the import on an iPhone ----------
+// The video plays only while it is on screen, and its line lights up in time with it. With Reduce Motion it waits for the button.
+(() => {
+  const video = document.getElementById("importVid"), button = document.getElementById("importPause");
+  if (!video || !button) return;
+  const steps = [...document.querySelectorAll(".impsteps li")];
+  let paused = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || !("IntersectionObserver" in window);
+  let seen = !("IntersectionObserver" in window);
+  function drawButton() {
+    button.classList.toggle("paused", paused);
+    button.setAttribute("aria-label", (paused ? "Play" : "Pause") + " the import video");
+  }
+  function look() {
+    if (paused || !seen || document.hidden) { video.pause(); return; }
+    // A browser that won't start it by itself (Low Power Mode) leaves it to the button.
+    video.play().catch((e) => { if (e.name === "NotAllowedError") { paused = true; drawButton(); } });
+  }
+  video.controls = false; video.muted = true; button.hidden = false;
+  button.addEventListener("click", () => { paused = !paused; drawButton(); look(); });
+  video.addEventListener("timeupdate", () => {
+    const now = steps.filter((li) => Number(li.dataset.at) <= video.currentTime + 0.1).pop();
+    steps.forEach((li) => li.classList.toggle("on", li === now));
+  });
+  document.addEventListener("visibilitychange", look);
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { seen = es[es.length - 1].intersectionRatio >= 0.4; look(); }, { threshold: [0, 0.4, 0.8] }).observe(video);
+  drawButton();
+})();
