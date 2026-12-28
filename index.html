@@ -25,7 +25,7 @@
 <!-- Things that play in wait for site.js. If it never arrives (slow or blocked), everything simply shows. -->
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.duesdaySite)document.documentElement.classList.remove("js")},3000)</script>
 <link rel="stylesheet" href="colors.css?v=6">
-<link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="site.css?v=13">
 <script src="chip.js?v=6" defer></script>
 <script src="site.js?v=8" defer></script>
 </head>
@@ -36,7 +36,7 @@
 <div class="sec hdrrow" style="max-width:1320px;margin:0 auto;height:68px;padding:0 40px;box-sizing:border-box;display:flex;align-items:center;gap:20px">
 <a href="#top" aria-label="Duesday, back to the top"><img class="logo" src="img/logo.svg" alt="" width="123" height="31"></a>
 <span style="flex:1"></span>
-<a href="#close" class="btn hdrcta" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap"><span style="display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:8px;background:var(--button);color:var(--on-button);font-weight:500;font-size:13px">Join the waitlist</span></a>
+<a href="#close" class="btn hdrcta" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap"><span style="display:inline-flex;align-items:center;height:var(--bar);padding:0 14px;border-radius:8px;background:var(--button);color:var(--on-button);font-weight:500;font-size:13px">Join the waitlist</span></a>
 </div>
 </header>
 

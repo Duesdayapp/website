@@ -156,7 +156,10 @@ d-chip{display:block}
 .done .quiet:hover{background:var(--night-panel);color:var(--night-text)}
 
 /* The logo. The y hangs below the D, so it sits a little lower to put the D itself in the middle. */
-.logo{display:block;flex:none;align-self:flex-start;width:auto;height:31.2px;position:relative;top:3.6px}
+.logo{--d:24px;display:block;flex:none;align-self:flex-start;width:auto;height:calc(var(--d)*1.299);position:relative;top:calc(var(--d)*.1495)}
+/* In the top bar the D and the button are the same height, level at the top and the bottom (Madeline, Dec 27). */
+.hdrrow{--bar:30px}.hdrrow .logo{--d:var(--bar)}
+@media (max-width:350px){.hdrrow{--bar:26px}}
 /* Switching apps: the import on an iPhone. The video holds the whole phone, so its corners are cut to the phone's own (96 of 644 x 1368). */
 .impshow{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:80px;align-items:center;max-width:980px;width:100%;align-self:center;margin-top:70px}
 .impsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px;font-size:36px;line-height:1.2;letter-spacing:-.02em;color:var(--accent)}
