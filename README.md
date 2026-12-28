@@ -10,6 +10,7 @@ The Duesday website: plain HTML, CSS and JavaScript, no build step. Hosted free 
 - `img/`: the app screenshots (WebP) and the founders' photo. Every screenshot is the real app signed in to the test account (Dec 24 and 26, 2026; the first ones are in the app repo's `docs/app-store-pictures-2027/captures`), never a drawing or a real student's account. The three tutor cards are the exception: they are drawn in the page (`.tq`) from Madeline's design. `tutor-stats-white.webp` is `tutor-stats.webp` with its page tint turned white. `<name>.webp` is the tour's full size and `<name>-m.webp` the phone's; `day-`, `tutor-` and `devices-` are crops for the rest of the page. `import-iphone.mp4` is Madeline's Instagram reel cropped to the iPhone, for Switching apps; its lines and their times are in `index.html` (`.impsteps`), so **a new video needs its times checked**.
 - `add.html`: friend invite links (`/add?u=<username>` opens `duesday://add/<username>`).
 - `privacy.html`, `terms.html`, `support.html`: the policies and the support page (final since Dec 23, 2026). They use `style.css`.
+- `img/logo.svg` (Fern, for the top of the pages), `img/logo-light.svg` (for dark backgrounds): the main logo, exactly as drawn in Madeline's "Duesday logo set".
 - `favicon.svg`, `icon-*.png`, `apple-touch-icon.png`, `og.png`: the Fern logo. After changing one of these, a `.css` or a `.js`, raise its `?v=` number in the pages so visitors get the new one.
 
 To look at it on this Mac: `python3 -m http.server 8080` in this folder, then open localhost:8080.

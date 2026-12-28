@@ -32,15 +32,9 @@ h1, h2 { margin: 0; font-weight: 400; letter-spacing: -.025em; line-height: 1.12
 
 /* The top: the logo, and a small note */
 .top { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 32px; }
-.wordmark {
-  display: inline-flex; align-items: baseline;
-  font-size: 28px; line-height: 1; font-weight: 400;
-  color: var(--text); letter-spacing: -.02em; text-decoration: none;
-}
-.wordmark .d { width: .72em; height: .72em; margin: 0 .01em 0 0; flex: none; fill: currentColor; transition: transform .35s var(--spring); transform-origin: 50% 80%; }
-.wordmark .d .page { fill-rule: evenodd; }
-.wordmark .d .fold { fill: var(--sage); }
-a.wordmark:hover .d { transform: rotate(-8deg) scale(1.08); }
+.wordmark { display: inline-flex; align-items: center; }
+/* The y hangs below the D, so the logo sits a little lower to put the D itself in the middle. */
+.logo { display: block; width: auto; height: 31.2px; position: relative; top: 3.6px; }
 .pill {
   font: 500 13px/1 var(--font); color: var(--accent-text);
   background: var(--sage-wash); border: 1px solid var(--line);
@@ -91,5 +85,5 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 
 @media (prefers-reduced-motion: reduce) {
   details.faq p { animation: none; }
-  .btn, .wordmark .d, details.faq summary::after { transition: none; }
+  .btn, details.faq summary::after { transition: none; }
 }
