@@ -95,7 +95,6 @@ d-chip{display:block}
 .dayfoot .one{margin-left:auto}
 
 /* The tutor's three cards: a question, its score, the next quiz. */
-.hdrline{flex:1;height:1px;background:var(--line);margin:0 4px}
 .tq{min-height:352px;box-sizing:border-box;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:24px 22px;font-size:15px;line-height:1.35;color:var(--text)}
 .hopper[data-hop="1"]{left:82%}
 @media (max-width:860px){.tq{min-height:0}}

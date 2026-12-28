@@ -25,7 +25,7 @@
 <!-- Things that play in wait for site.js. If it never arrives (slow or blocked), everything simply shows. -->
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.duesdaySite)document.documentElement.classList.remove("js")},3000)</script>
 <link rel="stylesheet" href="colors.css?v=6">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 <script src="chip.js?v=6" defer></script>
 <script src="site.js?v=6" defer></script>
 </head>
@@ -35,7 +35,7 @@
 <header class="hdr" id="hdr">
 <div class="sec hdrrow" style="max-width:1240px;margin:0 auto;height:68px;padding:0 40px;box-sizing:border-box;display:flex;align-items:center;gap:20px">
 <a href="#top" aria-label="Duesday, back to the top" style="display:flex;align-items:center;text-decoration:none;color:var(--text);font-weight:400;font-size:26px;letter-spacing:-.02em"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="var(--graphite)" d="M5.6 0H12a12 12 0 0 1 0 24H.8V4.7Z"></path><path fill="var(--sage)" d="M.8 4.7 5.6 0v4.7Z"></path><path fill="none" stroke="var(--page)" stroke-width="2" stroke-linecap="round" d="M5.4 10.7h13.2M5.4 15.8H15"></path></svg>uesday</a>
-<span class="hdrline"></span>
+<span style="flex:1"></span>
 <a href="#close" class="btn hdrcta" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap"><span style="display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:8px;background:var(--button);color:var(--on-button);font-weight:500;font-size:13px">Join the waitlist</span></a>
 </div>
 </header>
@@ -158,7 +158,7 @@
 </div>
 <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:50px"><b style="font-size:13px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--quiet)">Then it adds up</b><span style="font-size:26px;line-height:1.2;font-weight:400;letter-spacing:-.015em">One page shows where you stand before the test.</span></div>
 <div style="display:flex;flex-direction:column;gap:12px">
-<div style="border-radius:22px;border:1px solid var(--line);background:var(--page);padding:22px;box-shadow:0 26px 60px rgb(var(--shade) / .08)"><img src="img/tutor-stats-white.webp" loading="lazy" width="2299" height="993" alt="Analytics for a Marketing midterm: a practice score of 90%, progress over 31 answers against an A- goal, each unit, the strongest and weakest, and Chip's suggestion to re-read Weeks 11 to 12" style="width:100%;height:auto;display:block;border-radius:8px"></div>
+<div><img src="img/tutor-stats-white.webp" loading="lazy" width="2299" height="993" alt="Analytics for a Marketing midterm: a practice score of 90%, progress over 31 answers against an A- goal, each unit, the strongest and weakest, and Chip's suggestion to re-read Weeks 11 to 12" style="width:100%;height:auto;display:block;border-radius:8px"></div>
 <div style="display:flex;align-items:center;gap:10px;align-self:flex-end">
 <svg viewBox="0 0 70 30" width="60" height="26" aria-hidden="true" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M66 24C52 6 30 4 8 12"></path><path d="M19 3 7 12l12 8"></path></svg>
 <span style="font-family:var(--font-second);font-weight:300;font-size:21px;color:var(--accent-text)">every answer you give lands here</span>
@@ -245,7 +245,7 @@
 </div>
 
 <div id="founders" class="sec air" style="max-width:1240px;margin:0 auto;padding:136px 40px 56px">
-<div class="stack" style="border-radius:24px;background:var(--panel);border:1px solid var(--line);padding:40px 48px;display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:56px;align-items:center">
+<div class="stack" style="border-radius:24px;background:var(--panel);padding:40px 48px;display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:56px;align-items:center">
 <div class="shrink" style="position:relative;width:520px;height:540px;flex:none">
 <img src="img/founders-andre-marley.jpg" loading="lazy" width="680" height="1020" alt="Marley (left) and Andre (right) on a bench at Brandon University" style="position:absolute;left:90px;top:15px;width:340px;height:510px;object-fit:cover;border-radius:18px;box-shadow:0 18px 44px rgb(var(--shade) / .18)">
 <svg viewBox="0 0 520 540" width="520" height="540" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M44 352c4-36 40-66 106-74" stroke="var(--panel)" stroke-width="7" opacity=".85"></path><path d="M44 352c4-36 40-66 106-74" stroke="var(--accent)" stroke-width="2.6"></path><path d="M134 266l18 12-16 12" stroke="var(--panel)" stroke-width="7" opacity=".85"></path><path d="M134 266l18 12-16 12" stroke="var(--accent)" stroke-width="2.6"></path><path d="M470 112c-6 52-58 92-160 100" stroke="var(--panel)" stroke-width="7" opacity=".85"></path><path d="M470 112c-6 52-58 92-160 100" stroke="var(--accent)" stroke-width="2.6"></path><path d="M326 198l-18 14 20 8" stroke="var(--panel)" stroke-width="7" opacity=".85"></path><path d="M326 198l-18 14 20 8" stroke="var(--accent)" stroke-width="2.6"></path></svg>
