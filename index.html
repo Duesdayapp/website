@@ -25,9 +25,9 @@
 <!-- Things that play in wait for site.js. If it never arrives (slow or blocked), everything simply shows. -->
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.duesdaySite)document.documentElement.classList.remove("js")},3000)</script>
 <link rel="stylesheet" href="colors.css?v=6">
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 <script src="chip.js?v=6" defer></script>
-<script src="site.js?v=7" defer></script>
+<script src="site.js?v=8" defer></script>
 </head>
 <body>
 <div class="page">
@@ -318,9 +318,8 @@
 <li data-at="10.833">You check it over.</li>
 <li data-at="21.333">Your semester is planned.</li>
 </ol>
-<button type="button" class="btn playpause" id="importPause" aria-label="Pause the import video" hidden><svg class="ic-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.3"></rect><rect x="13.5" y="5" width="4" height="14" rx="1.3"></rect></svg><svg class="ic-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z"></path></svg></button>
 </div>
-<video class="impvid" id="importVid" src="img/import-iphone.mp4" poster="img/import-iphone-poster.jpg" width="644" height="1368" muted playsinline loop controls preload="none" aria-label="Duesday on an iPhone: a syllabus is added from Files, read, checked over and planned into the calendar"></video>
+<div class="impphone"><video class="impvid" id="importVid" src="img/import-iphone.mp4" poster="img/import-iphone-poster.jpg" width="644" height="1368" muted playsinline loop preload="none" aria-label="Duesday on an iPhone: a syllabus is added from Files, read, checked over and planned into the calendar"></video></div>
 </div>
 </div>
 </div>

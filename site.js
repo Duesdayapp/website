@@ -747,29 +747,60 @@ $$('a[href="#close"]').forEach((a) => a.addEventListener("click", () => {
 })();
 
 // ---------- Switching apps: the import on an iPhone ----------
-// The video plays only while it is on screen, and its line lights up in time with it. With Reduce Motion it waits for the button.
+// It starts by itself, without sound or buttons (Madeline, Dec 27), and plays only while it is on screen; its line lights up
+// in time with it. Tapping the phone pauses it. With Reduce Motion it waits for that tap.
 (() => {
-  const video = document.getElementById("importVid"), button = document.getElementById("importPause");
-  if (!video || !button) return;
-  const steps = [...document.querySelectorAll(".impsteps li")];
-  let paused = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || !("IntersectionObserver" in window);
-  let seen = !("IntersectionObserver" in window);
-  function drawButton() {
-    button.classList.toggle("paused", paused);
-    button.setAttribute("aria-label", (paused ? "Play" : "Pause") + " the import video");
+  const video = document.getElementById("importVid");
+  if (!video) return;
+  const phone = video.parentElement, steps = [...document.querySelectorAll(".impsteps li")], watching = "IntersectionObserver" in window;
+  let paused = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let seen = !watching, blocked = false, file = null, picture = null, clock = 0;
+  function light(time) {
+    const now = steps.filter((li) => Number(li.dataset.at) <= time + 0.1).pop();
+    steps.forEach((li) => li.classList.toggle("on", li === now));
+  }
+  function start() {
+    video.play().then(() => { blocked = false; hidePicture(); }).catch((e) => {
+      if (e.name === "NotAllowedError") { blocked = true; showPicture(); }
+    });
+  }
+  // Safari won't start any video by itself in Low Power Mode, but it plays the same file as a picture.
+  async function showPicture() {
+    if (picture) return;
+    const img = picture = new Image();
+    try {
+      file = file || await (await fetch(video.currentSrc || video.src)).blob();
+      if (picture !== img) return;
+      img.className = "impvid"; img.alt = "";
+      img.src = URL.createObjectURL(file);
+      await img.decode();
+      if (picture !== img) { URL.revokeObjectURL(img.src); return; }
+      phone.append(img);
+      const from = performance.now(), length = video.duration || 26.833;
+      clock = setInterval(() => light(((performance.now() - from) / 1000) % length), 200);
+    } catch (e) { /* not this browser: the first tap anywhere starts the video */ }
+  }
+  function hidePicture() {
+    if (!picture) return;
+    clearInterval(clock); picture.remove();
+    if (picture.src) URL.revokeObjectURL(picture.src);
+    picture = null;
   }
   function look() {
-    if (paused || !seen || document.hidden) { video.pause(); return; }
-    // A browser that won't start it by itself (Low Power Mode) leaves it to the button.
-    video.play().catch((e) => { if (e.name === "NotAllowedError") { paused = true; drawButton(); } });
+    if (paused || !seen || document.hidden) { video.pause(); hidePicture(); return; }
+    if (blocked) showPicture(); else start();
   }
-  video.controls = false; video.muted = true; button.hidden = false;
-  button.addEventListener("click", () => { paused = !paused; drawButton(); look(); });
-  video.addEventListener("timeupdate", () => {
-    const now = steps.filter((li) => Number(li.dataset.at) <= video.currentTime + 0.1).pop();
-    steps.forEach((li) => li.classList.toggle("on", li === now));
-  });
+  video.muted = true;
+  phone.addEventListener("click", () => { paused = !paused; blocked = false; look(); });
+  ["touchend", "click", "keydown"].forEach((type) => document.addEventListener(type, (e) => {
+    if (blocked && seen && !paused && !phone.contains(e.target)) start();
+  }, { passive: true }));
+  video.addEventListener("timeupdate", () => { if (!picture) light(video.currentTime); });
   document.addEventListener("visibilitychange", look);
-  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { seen = es[es.length - 1].intersectionRatio >= 0.4; look(); }, { threshold: [0, 0.4, 0.8] }).observe(video);
-  drawButton();
+  if (watching) {
+    // It loads a little before it is needed, so it is already moving when it comes into view.
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { video.preload = "auto"; near.disconnect(); } }, { rootMargin: "800px 0px" });
+    near.observe(phone);
+    new IntersectionObserver((es) => { seen = es[es.length - 1].intersectionRatio >= 0.2; look(); }, { threshold: [0, 0.2, 0.4] }).observe(phone);
+  } else look();
 })();
